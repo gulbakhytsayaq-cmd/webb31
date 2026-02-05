@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <!doctype html>
+    <html lang="ru">
+      <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>YouTube Mockup</title>
+        <style>
+          * {
+            box-sizing: border-box;
+          }
+          body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f9f9f9;
+            color: #0f0f0f;
+          }
+
+          /* HEADER */
+          header {
+            height: 56px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            border-bottom: 1px solid #ddd;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+          }
+
+          .left,
+          .center,
+          .right {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+          }
+
+          .logo {
+            font-weight: bold;
+            font-size: 20px;
+          }
+
+          .search {
+            display: flex;
+            width: 500px;
+          }
+
+          .search input {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 20px 0 0 20px;
+            outline: none;
+          }
+
+          .search button {
+            padding: 8px 16px;
+            border: 1px solid #ccc;
+            border-left: none;
+            border-radius: 0 20px 20px 0;
+            cursor: pointer;
+          }
+
+          .icon {
+            border-radius: 50%;
+          }
+
+          .layout {
+            display: flex;
+          }
+
+          aside {
+            width: 170px;
+            height: calc(100vh - 56px);
+            background: #fff;
+            border-right: 1px solid #ddd;
+
+            position: fixed;
+            top: 56px;
+            left: 0;
+
+            transform: translateX(-170px);
+            transition: transform 0.3s ease;
+            z-index: 100;
+          }
+
+          aside.open {
+            transform: translateX(0);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+          }
+
+          .menu-item {
+            display: flex;
+            flex-direction: column;
+            padding: 10px 20px;
+            cursor: pointer;
+          }
+
+          .menu-icon {
+            width: 24px;
+            height: 24px;
+            background: #ccc;
+            border-radius: 4px;
+          }
+
+          /* MAIN */
+          main {
+            flex: 1;
+            padding: 20px;
+          }
+          .create-wrapper {
+            position: relative;
+          }
+
+          .create-menu {
+            position: absolute;
+            top: 45px;
+            right: 0;
+
+            width: 220px;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+
+            display: none;
+            flex-direction: column;
+            padding: 8px 0;
+            z-index: 200;
+          }
+
+          .create-menu.show {
+            display: flex;
+          }
+
+          .create-item {
+            padding: 10px 16px;
+            font-size: 14px;
+            cursor: pointer;
+          }
+
+          .create-item:hover {
+            background: #f2f2f2;
+          }
+
+          .categories {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            overflow-x: auto;
+          }
+
+          .cat {
+            padding: 8px 14px;
+            background: #eee;
+            border-radius: 16px;
+            white-space: nowrap;
+            font-size: 14px;
+            color: rgb(0, 0, 0);
+          }
+          .cat:hover {
+            background-color: #000000;
+            color: white;
+          }
+          .pat {
+            padding: 8px 14px;
+            background: #000000;
+            color: #eee;
+            border-radius: 16px;
+            white-space: nowrap;
+            font-size: 14px;
+          }
+          a {
+            text-decoration: none;
+            color: inherit;
+          }
+
+          .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+          }
+
+          .card {
+            background: #fff;
+          }
+
+          .thumb {
+            overflow: hidden;
+            aspect-ratio: 16 / 9;
+            background: #ccc;
+            position: relative;
+          }
+          .thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+
+          .time {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            background: rgba(0, 0, 0, 0.8);
+            color: #fff;
+            font-size: 12px;
+            padding: 2px 6px;
+            border-radius: 4px;
+          }
+
+          .info {
+            display: flex;
+            gap: 12px;
+            padding: 10px 0;
+          }
+
+          .avatar {
+            width: 36px;
+            height: 36px;
+            background: #bbb;
+            border-radius: 50%;
+            flex-shrink: 0;
+          }
+
+          .title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 4px;
+          }
+
+          .meta {
+            font-size: 12px;
+            color: #606060;
+          }
+
+          @media (max-width: 900px) {
+            aside {
+              display: none;
+            }
+            .grid {
+              grid-template-columns: 1fr;
+            }
+            .search {
+              width: 100%;
+            }
+          }
+        </style>
+      </head>
+      <body>
+        <header>
+          <div class="left">
+            <div class="icon">
+              <img
+                id="menuBtn"
+                style="cursor: pointer"
+                width="35px"
+                height="30px"
+                src="more (2).jpeg"
+              />
+              <img width="120px" height="35px" src="logo (2).jpeg" />
+            </div>
+          </div>
+
+          <div class="center">
+            <div class="search">
+              <input type="text" placeholder="Введите запрос" />
+              <button>🔍</button>
+            </div>
+          </div>
+
+          <div class="right">
+            <div class="icon create-wrapper">
+              <img
+                id="plusBtn"
+                width="90px"
+                height="35px"
+                src="pluss.jpeg"
+                style="cursor: pointer"
+              />
+
+              <!-- POPUP MENU -->
+              <div class="create-menu" id="createMenu">
+                <div class="create-item">➕ Добавить видео</div>
+                <div class="create-item">📡 Начать трансляцию</div>
+                <div class="create-item">✏️ Создать запись</div>
+              </div>
+            </div>
+
+            <div class="icon" title="Аватар">
+              <img width="90px" height="35px" src="uvid.jpeg" />
+            </div>
+          </div>
+        </header>
+
+        <div class="layout">
+          <aside>
+            <div class="menu-item">
+              <div class="menu-icon">
+                <img width="55px" height="55px" src="home.jpeg" />
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-icon">
+                <img width="55px" height="55px" src="shortd.jpeg" />
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-icon">
+                <img width="55px" height="55px" src="podpiski.jpeg" />
+              </div>
+            </div>
+            <div class="menu-item">
+              <div class="menu-icon">
+                <img width="55px" height="55px" src="you.jpeg" />
+              </div>
+            </div>
+          </aside>
+
+          <main>
+            <div class="categories">
+              <a href="index.html"><div class="cat">Все</div></a>
+              <a href="music.html"> <div class="cat">Музыка</div></a>
+              <a href="videogame.html"><div class="cat">Видеоигры</div></a>
+              <a href="animation.html"><div class="pat">Анимация</div></a>
+              <a href="turizm.html"><div class="cat">Туризм</div></a>
+            </div>
+
+            <div class="grid">
+              <!-- CARD 1 -->
+              <div class="card">
+                <div class="thumb">
+                  <img src="1.jpeg" /><span class="time">13:18</span>
+                </div>
+                <div class="info">
+                  <div class="avatar"></div>
+                  <div>
+                    <div class="title">
+                      I got 20 million followers in TikTok
+                    </div>
+                    <div class="meta">36 млн просмотров • 4 года назад</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CARD 2 -->
+              <div class="card">
+                <div class="thumb">
+                  <img src="first.jpeg" />
+                  <span class="time">14:33</span>
+                </div>
+                <div class="info">
+                  <div class="avatar"></div>
+                  <div>
+                    <div class="title">I’ll do it tomorrow</div>
+                    <div class="meta">1,3 млн просмотров • 2 месяца назад</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CARD 3 -->
+              <div class="card">
+                <div class="thumb">
+                  <img src="sec.jpeg" /><span class="time">15:10</span>
+                </div>
+                <div class="info">
+                  <div class="avatar"></div>
+                  <div>
+                    <div class="title">Why your life feels boring</div>
+                    <div class="meta">489 тыс. просмотров • 1 месяц назад</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- SECOND ROW -->
+              <div class="card">
+                <div class="thumb">
+                  <img src="thir.jpeg" /><span class="time">35:00</span>
+                </div>
+                <div class="info">
+                  <div class="avatar"></div>
+                  <div>
+                    <div class="title">Focus timer</div>
+                    <div class="meta">900 тыс. просмотров • 3 недели назад</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="thumb">
+                  <img src="four.jpeg" /><span class="time">12:45</span>
+                </div>
+                <div class="info">
+                  <div class="avatar"></div>
+                  <div>
+                    <div class="title">Italy vlog</div>
+                    <div class="meta">1,1 млн просмотров • 2 недели назад</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="thumb">
+                  <img src="5.jpeg" /><span class="time">18:02</span>
+                </div>
+                <div class="info">
+                  <div class="avatar"></div>
+                  <div>
+                    <div class="title">Science experiment</div>
+                    <div class="meta">2,4 млн просмотров • 5 дней назад</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </main>
+        </div>
+        <script>
+          const menuBtn = document.getElementById("menuBtn");
+          const aside = document.querySelector("aside");
+
+          const plusBtn = document.getElementById("plusBtn");
+          const createMenu = document.getElementById("createMenu");
+
+          // сол жақ меню
+          menuBtn.addEventListener("click", () => {
+            aside.classList.toggle("open");
+          });
+
+          // плюс popup
+          plusBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            createMenu.classList.toggle("show");
+          });
+
+          // сыртты басса — жабылсын
+          document.addEventListener("click", () => {
+            createMenu.classList.remove("show");
+          });
+        </script>
+      </body>
+    </html>
+  </head>
+</html>
